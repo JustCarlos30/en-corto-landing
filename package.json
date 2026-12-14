@@ -1,5 +1,5 @@
 {
-  "name": "@yacayo/landing",
+  "name": "@encorto/landing",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -9,7 +9,10 @@
     "build": "astro build",
     "preview": "astro preview",
     "typecheck": "astro check",
-    "lint": "biome check src/scripts src/site.ts src/pages/robots.txt.ts astro.config.mjs"
+    "lint": "biome check src/scripts src/site.ts src/pages/robots.txt.ts astro.config.mjs",
+    "check": "pnpm lint && pnpm typecheck && pnpm build",
+    "setup:tools": "bash scripts/setup-gitleaks.sh",
+    "prepare": "lefthook install"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.7",
@@ -19,7 +22,14 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@biomejs/biome": "catalog:",
-    "typescript": "catalog:"
+    "@biomejs/biome": "1.9.4",
+    "@commitlint/cli": "19.6.0",
+    "@commitlint/config-conventional": "19.6.0",
+    "lefthook": "1.9.0",
+    "typescript": "5.7.2"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=22"
   }
 }

@@ -12,7 +12,7 @@ const env = (k: string) => (import.meta.env[k] ?? "").trim();
 
 /** Repositorio público: «Ver el código» en cabecera, cierre y pie. */
 export const repoUrl = (
-  env("PUBLIC_REPO_URL") || "https://github.com/JustCarlos30/ya-cayo"
+  env("PUBLIC_REPO_URL") || "https://github.com/JustCarlos30/en-corto"
 ).replace(/\/$/, "");
 
 /** Quién lo hizo (pie). Vacío = no se muestra. */
