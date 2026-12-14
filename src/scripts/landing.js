@@ -1,5 +1,6 @@
 // Landing de En Corto: la simulación del hero y la historia contada por el equipo de bots.
 import { CREW, nube } from "./nube.js";
+
 const $ = (s) => document.querySelector(s);
 const q = new URLSearchParams(location.search);
 const fast = q.has("s");
