@@ -110,10 +110,7 @@ async function run(stop = 99) {
   inp.placeholder = "Escríbele algo más…";
   me.set("lee");
   await typing("agenda", 900);
-  speak(
-    "agenda",
-    "Hoy tienes <b>12 citas</b>. Solo leo tu agenda: no muevo nada.",
-  );
+  speak("agenda", "Hoy tienes <b>12 citas</b>. Solo leo tu agenda.");
   await wait(1900);
   if (stop <= 1) return;
   me.set("propone");
@@ -141,7 +138,7 @@ async function run(stop = 99) {
   setStatus(1, true);
   speak(
     "nube",
-    '<span class="ya-t">¡Ya cayó!</span> Ana López pagó <b>$550</b>. Lo confirmó el banco.',
+    '<span class="ya-t">¡Ya cayó!</span> Ana López pagó <b>$550</b> y su cita quedó apartada.',
   );
   if (stop <= 3) return;
   await wait(2000);
