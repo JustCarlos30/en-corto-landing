@@ -1,13 +1,14 @@
 ---
-import { repoUrl, tryHref, whatsappHref } from "../../site";
+import { panelHref, repoUrl, tryHref, whatsappHref } from "../../site";
 ---
 <section class="close wrap" aria-labelledby="h-close">
     <div>
-      <h2 id="h-close">Cobra en corto.</h2>
-      <p>Un mensaje en la mañana y tu agenda del día queda cobrada. Tú apruebas; el banco confirma.</p>
-      <div class="ctas">{whatsappHref && <a class="cta" href={whatsappHref}>Escríbele por WhatsApp</a>}<a class={whatsappHref ? "ghost" : "cta"} href={tryHref} id="again">Pruébalo</a><a class="ghost" href={repoUrl}>Ver el código</a></div>
+      <h2 id="h-close" data-reveal>Cobra en corto.</h2>
+      <p>Tú apruebas en tu app o por WhatsApp, tu paciente paga desde su banco y el banco confirma. Tu agenda del día, cobrada.</p>
+      <div class="ctas">{panelHref && <a class="cta" href={panelHref}>Entra a tu panel</a>}{whatsappHref && <a class={panelHref ? "ghost" : "cta"} href={whatsappHref}>Escríbele por WhatsApp</a>}<a class={panelHref || whatsappHref ? "ghost" : "cta"} href={tryHref} id="again">Pruébalo aquí</a><a class="ghost" href={repoUrl}>Ver el código</a></div>
     </div>
     <figure>
+  <div class="sky" aria-hidden="true"><svg class="sky-c c1" viewBox="0 0 120 64" aria-hidden="true"><path d="M22 62h80a16 16 0 0 0 2-31.9A24 24 0 0 0 58 18a20 20 0 0 0-36 10A17 17 0 0 0 22 62Z"/></svg><svg class="sky-c c2" viewBox="0 0 120 64" aria-hidden="true"><path d="M22 62h80a16 16 0 0 0 2-31.9A24 24 0 0 0 58 18a20 20 0 0 0-36 10A17 17 0 0 0 22 62Z"/></svg></div>
       <div class="cl" id="end" aria-hidden="true"></div>
       <div class="team" id="team" aria-hidden="true"></div>
       <figcaption class="num"><b>11 de 12</b> pagados · $6,050 confirmados por el banco</figcaption>

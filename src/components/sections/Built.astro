@@ -1,22 +1,29 @@
 ---
-import { repoUrl } from "../../site";
+import { panelHref, repoUrl } from "../../site";
 
-// Solo piezas que existen en docs/guia/05-arquitectura.md.
-const parts = [
-  ["WhatsApp", "Hablas con En Corto donde ya hablas con tus pacientes. Conectado con Kapso."],
-  ["CoDi", "Cada cobro es CoDi: el dinero va directo de la cuenta de tu paciente a la tuya. Con pey."],
-  ["Tu agenda", "Lee tus citas de Google Calendar para saber a quién cobrar."],
-  ["El asistente", "Entiende lo que le pides y te propone qué hacer. Nada sale sin tu «sí». Con Claude."],
-  ["El banco", "«¡Ya cayó!» solo llega con el pago confirmado. El comprobante CEP de Banxico queda de respaldo."],
+// Tu lado: solo lo que el panel ya tiene (apps/api/src/panel-page.ts).
+const yours = [
+  ["Entras con Google", "Sin contraseñas nuevas."],
+  ["Pacientes", "Los das de alta uno por uno o importas tu lista."],
+  ["Agenda", "Ves las citas que En Corto va a cobrar."],
+  ["Conexiones", "Conectas tu calendario y tus cuentas en un solo lugar."],
+  ["Memoria", "Lo que le pides recordar, como «el anticipo siempre es de $200»."],
+];
+// Su lado: docs/guia/02-como-funciona.md y 05-arquitectura.md.
+const theirs = [
+  ["WhatsApp", "Le llega su cita y su cobro en el chat que ya usa. Conectado con Kapso."],
+  ["CoDi", "Paga desde la app de su banco; el dinero va directo a tu cuenta. Con pey."],
+  ["El banco", "«¡Ya cayó!» solo con el pago confirmado. El CEP de Banxico queda de respaldo."],
 ];
 ---
 <section class="built wrap" aria-labelledby="h-built">
   <div class="built-h">
-    <p class="kicker">Por dentro</p>
-    <h2 class="sec-h" id="h-built">Sin app nueva y sin tocar tu dinero.</h2>
-    <a class="ghost" href={`${repoUrl}/blob/main/docs/guia/05-arquitectura.md`}>Cómo está construido</a>
+    <h2 class="sec-h" id="h-built" data-reveal>Tú en tu app. Tu paciente, en WhatsApp.</h2>
+    <p>Tú das de alta a tus pacientes y ves tu agenda. Tu paciente no instala nada.</p>
+    <div class="ctas">{panelHref && <a class="cta sm" href={panelHref}>Entra a tu panel</a>}<a class="ghost" href={`${repoUrl}/blob/main/docs/guia/05-arquitectura.md`}>Cómo está construido</a></div>
   </div>
-  <ul class="parts">
-    {parts.map(([name, what]) => <li><b>{name}</b><span>{what}</span></li>)}
-  </ul>
+  <div class="sides">
+    <div><h3>Tu app</h3><ul class="parts">{yours.map(([name, what]) => <li><b>{name}</b><span>{what}</span></li>)}</ul></div>
+    <div><h3>Tu paciente</h3><ul class="parts">{theirs.map(([name, what]) => <li><b>{name}</b><span>{what}</span></li>)}</ul></div>
+  </div>
 </section>

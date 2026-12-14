@@ -1,31 +1,34 @@
 ---
-import { hasProof, proof, repoUrl, tryHref, whatsappHref } from "../../site";
+import { hasProof, proof, tryHref, whatsappHref } from "../../site";
 ---
 <section class="hero wrap" id="pruebalo" aria-labelledby="h1">
+    <div class="sky" aria-hidden="true"><svg class="sky-c c1" viewBox="0 0 120 64" aria-hidden="true"><path d="M22 62h80a16 16 0 0 0 2-31.9A24 24 0 0 0 58 18a20 20 0 0 0-36 10A17 17 0 0 0 22 62Z"/></svg><svg class="sky-c c2" viewBox="0 0 120 64" aria-hidden="true"><path d="M22 62h80a16 16 0 0 0 2-31.9A24 24 0 0 0 58 18a20 20 0 0 0-36 10A17 17 0 0 0 22 62Z"/></svg></div>
     <div class="hero-copy">
       <h1 id="h1">Cobra y aparta citas sin perseguir a nadie.</h1>
-      <p class="hero-say">Tus pacientes pagan la consulta o el anticipo por WhatsApp con CoDi. Tú recibes <span class="nw">«¡Ya cayó!»</span> cuando el banco confirma.</p>
+      <p class="hero-say">Tú apruebas desde tu app o por WhatsApp. Tus pacientes pagan con CoDi y te llega <span class="nw">«¡Ya cayó!»</span> cuando el banco confirma.</p>
       <div class="ctas">
-        {whatsappHref ? <a class="cta" href={whatsappHref}>Escríbele por WhatsApp</a> : <a class="cta" href={tryHref} id="try">Pruébalo</a>}
-        <a class="ghost" href={repoUrl}>Ver el código</a>
+        {whatsappHref ? <a class="cta" href={whatsappHref}>Escríbele por WhatsApp</a> : <a class="cta" href={tryHref} id="try">Pruébalo aquí</a>}
       </div>
       {hasProof ? (
         <p class="proof-band"><b class="num">{proof.amount}</b><span><b>Ya cobramos de verdad.</b> Folio {proof.folio}{proof.date && ` · ${proof.date}`}{proof.cepUrl && " · "}{proof.cepUrl && <a href={proof.cepUrl}>ver comprobante del banco</a>}</span></p>
       ) : (
-        <p class="note">Demo con pacientes y montos ficticios.</p>
+        <p class="note">Simulación con pacientes y montos ficticios. Tus pacientes no instalan nada.</p>
       )}
     </div>
 
     <div class="scene" aria-label="Simulación de En Corto">
+      <div class="talk">
       <p class="you" id="you" aria-live="polite"></p>
       <div class="bubble" id="bubble" aria-live="polite">
         <b class="who" id="who-h">En Corto</b>
         <p id="line">Hola. ¿Cobro tus consultas de hoy?</p>
         <div class="qr" id="qr"></div>
       </div>
+      </div>
       <div class="cast">
-        <div class="cl guest" id="guest" aria-hidden="true"></div>
+        <div class="crew l" aria-hidden="true"><span class="cm" data-kind="etiqueta"></span><span class="cm" data-kind="agenda"></span></div>
         <div class="cl lead" id="me"></div>
+        <div class="crew r" aria-hidden="true"><span class="cm" data-kind="recibo"></span><span class="cm" data-kind="campana"></span><span class="cm" data-kind="carpeta"></span></div>
       </div>
       <p class="status num" id="status" aria-live="polite"></p>
       <form class="say" id="say">

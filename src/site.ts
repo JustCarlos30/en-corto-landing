@@ -1,9 +1,9 @@
 // Datos del sitio en un solo lugar. Las variables PUBLIC_* se leen en build.
 export const site = {
   name: "En Corto",
-  title: "En Corto · Cobra tu agenda con CoDi desde WhatsApp",
+  title: "En Corto · Tu app de cobro para consultorios",
   description:
-    "En Corto cobra tus consultas por WhatsApp: le manda a cada paciente su cobro CoDi y te avisa «¡Ya cayó!» cuando el banco confirma el pago.",
+    "En Corto es tu app de cobro: tú apruebas, tus pacientes apartan su cita pagando con CoDi por WhatsApp y te avisa «¡Ya cayó!» cuando el banco confirma.",
   locale: "es_MX",
   themeColor: "#0e0f0c",
 };
@@ -12,7 +12,7 @@ const env = (k: string) => (import.meta.env[k] ?? "").trim();
 
 /** Repositorio público: «Ver el código» en cabecera, cierre y pie. */
 export const repoUrl = (
-  env("PUBLIC_REPO_URL") || "https://github.com/JustCarlos30/en-corto"
+  env("PUBLIC_REPO_URL") || "https://github.com/JustCarlos30/ya-cayo"
 ).replace(/\/$/, "");
 
 /** Quién lo hizo (pie). Vacío = no se muestra. */
@@ -23,6 +23,9 @@ const whatsapp = env("PUBLIC_WHATSAPP").replace(/\D/g, "");
 export const whatsappHref = whatsapp
   ? `https://wa.me/${whatsapp}?text=${encodeURIComponent("Hola, quiero probar En Corto")}`
   : "";
+
+/** Panel de En Corto (la app del consultorio). Vacío = no se muestra «Entra a tu panel». */
+export const panelHref = env("PUBLIC_PANEL_URL");
 
 /** «Pruébalo» siempre lleva a la simulación dentro de la página. */
 export const tryHref = "#pruebalo";
