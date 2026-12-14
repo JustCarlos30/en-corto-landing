@@ -24,7 +24,7 @@
     "@astrojs/check": "0.9.12",
     "@biomejs/biome": "1.9.4",
     "@commitlint/cli": "19.6.0",
-    "@commitlint/config-conventional": "19.6.0",
+    "@commitlint/config-conventional": "21.3.0",
     "lefthook": "1.9.0",
     "typescript": "5.7.2"
   },
