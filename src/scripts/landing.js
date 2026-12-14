@@ -28,31 +28,42 @@ const me = nube($("#me"), {
 const inp = $("#m");
 const status = $("#status");
 const bubble = $("#bubble");
+// el equipo espera en el horizonte mirando a En Corto; el que habla da un paso al frente
+const crew = {};
+for (const el of document.querySelectorAll(".cast .cm")) {
+  const side = el.closest(".crew").classList.contains("l") ? -1 : 1;
+  crew[el.dataset.kind] = {
+    el,
+    side,
+    api: bot(el, el.dataset.kind, { small: true }),
+  };
+}
+const faceMe = () => {
+  for (const c of Object.values(crew)) c.api.look(-4.5 * c.side, 0);
+};
+faceMe();
 let guest = null;
-let guestKind = "";
 function enter(kind, face) {
-  const g = $("#guest");
-  if (kind === "nube") {
-    g.classList.remove("on");
-    guestKind = "";
+  for (const [k, c] of Object.entries(crew))
+    c.el.classList.toggle("on", k === kind);
+  const c = crew[kind];
+  if (!c) {
+    guest = null;
     me.look(0, 0);
+    faceMe();
     return;
   }
-  if (guestKind !== kind) {
-    guest = bot(g, kind, { small: true, face });
-    guestKind = kind;
-    g.classList.remove("on");
-    void g.offsetWidth;
-  } else if (face) guest.set(face, { blink: false });
-  g.classList.add("on");
-  me.look(-4.5, 0);
-  guest.look(4.5, 0);
+  guest = c.api;
+  if (face) guest.set(face, { blink: false });
+  me.look(4.5 * c.side, 0);
+  guest.look(-4.5 * c.side, 0);
   requestAnimationFrame(() => guest.act());
 }
 // lo que dice un bot (o «escribiendo…»), con respuestas rápidas opcionales
 function speak(kind, html, replies) {
   enter(kind);
-  bubble.classList.toggle("guest-talks", kind !== "nube");
+  bubble.classList.toggle("talk-l", crew[kind]?.side === -1);
+  bubble.classList.toggle("talk-r", crew[kind]?.side === 1);
   bubble.classList.remove("in");
   void bubble.offsetWidth;
   bubble.classList.add("in");
@@ -78,6 +89,13 @@ const esc = (t) =>
     /[&<>"]/g,
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
   );
+// el pico de la historia: un anillo lima sale de En Corto una sola vez por pago
+const cheer = () => {
+  const c = $(".cast");
+  c.classList.remove("cheer");
+  void c.offsetWidth;
+  c.classList.add("cheer");
+};
 let yaT;
 function setStatus(n, ya) {
   status.classList.toggle("ya", !!ya);
@@ -136,6 +154,7 @@ async function run(stop = 99) {
   if (stop <= 2) return;
   await wait(1700);
   me.set("yacayo");
+  cheer();
   setStatus(1, true);
   speak(
     "nube",
@@ -154,7 +173,7 @@ async function run(stop = 99) {
     "recibo",
     "Luis mandó una captura, pero el banco no tiene su pago. <b>No cuenta.</b>",
   );
-  guest.set("desconfia");
+  guest?.set("desconfia");
   await wait(2300);
   if (stop <= 4) return;
   me.set("escucha");
@@ -171,7 +190,7 @@ async function run(stop = 99) {
       "campana",
       "Listo, le escribí solo a Luis. A los 11 que pagaron no los molesto.",
     );
-    guest.set("manda");
+    guest?.set("manda");
   }
 }
 $("#say").addEventListener("submit", (e) => {
@@ -183,7 +202,7 @@ $("#say").addEventListener("submit", (e) => {
   me.set("propone");
   speak(
     "nube",
-    "Esto es una simulación. En WhatsApp me pides cobrar, preguntas quién te debe o me dices a quién recordarle.",
+    "Esto es una simulación. En tu app me pides cobrar, preguntas quién te debe o me dices a quién recordarle.",
   );
 });
 inp.addEventListener("focus", () => {
@@ -271,13 +290,26 @@ function paint(paid) {
 
 // el cielo cambia con el ánimo de cada capítulo
 const SKY = {
-  manana: "#12130c",
+  manana: "#14120e",
   dia: "#0e0f0c",
-  nublado: "#0d1012",
-  sol: "#151b08",
-  tarde: "#15110c",
-  noche: "#0b0b10",
+  nublado: "#0c1013",
+  sol: "#11140b",
+  tarde: "#16100d",
+  noche: "#0a0a10",
 };
+// encabezados: entran una vez, cuando llegan a pantalla
+const seen = new IntersectionObserver(
+  (es) => {
+    for (const e of es) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add("seen");
+      seen.unobserve(e.target);
+    }
+  },
+  { threshold: 0.35 },
+);
+for (const el of document.querySelectorAll("[data-reveal]")) seen.observe(el);
+
 const mood = (m) =>
   document.documentElement.style.setProperty("--sky", SKY[m] || SKY.dia);
 
