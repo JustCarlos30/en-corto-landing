@@ -1,9 +1,9 @@
 // Datos del sitio en un solo lugar. Las variables PUBLIC_* se leen en build.
 export const site = {
   name: "En Corto",
-  title: "En Corto · Tu app y tu equipo de agentes para citas y cobros",
+  title: "En Corto · Cobra toda tu agenda con CoDi",
   description:
-    "En Corto es tu app y tu web para citas y cobros: un equipo de agentes lleva tu agenda y tú apruebas. Tus pacientes pagan con CoDi por WhatsApp y te llega «¡Ya cayó!» cuando el banco confirma.",
+    "Una nueva forma de cobrar con CoDi: En Corto le cobra a toda tu agenda y el pago aparta la cita. Tú apruebas en tu app, tus pacientes pagan desde su banco y te llega ¡Ya cayó! cuando el banco confirma.",
   locale: "es_MX",
   themeColor: "#0e0f0c",
 };
@@ -12,7 +12,7 @@ const env = (k: string) => (import.meta.env[k] ?? "").trim();
 
 /** Repositorio público: «Ver el código» en cabecera, cierre y pie. */
 export const repoUrl = (
-  env("PUBLIC_REPO_URL") || "https://github.com/JustCarlos30/ya-cayo"
+  env("PUBLIC_REPO_URL") || "https://github.com/JustCarlos30/en-corto"
 ).replace(/\/$/, "");
 
 /** Quién lo hizo (pie). Vacío = no se muestra. */
