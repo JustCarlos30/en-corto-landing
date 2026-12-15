@@ -68,7 +68,7 @@ h1 { font: 800 clamp(2.75rem, min(4.7vw, 9.5svh), 6rem)/.93 var(--display); lett
 .hero .ctas { margin-top: clamp(1.5rem, 4svh, 2.5rem); }
 .hero .note { color: var(--ink-3); font-size: .875rem; margin-top: clamp(1.5rem, 4svh, 2.5rem); }
 
-.scene { display: grid; justify-items: center; align-content: center; }
+.scene { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: center; }
 .you { min-height: 2.25rem; justify-self: end; margin-right: max(0px, calc(50% - 16rem)); padding: .45rem .9rem; border-radius: 1rem 1rem .3rem 1rem; background: #2b3119; color: var(--ink); font-size: var(--t2); visibility: hidden; }
 .you span { color: var(--ink-3); font-size: .8125rem; margin-right: .35rem; }
 .you.in { visibility: visible; animation: rise .4s var(--ease) both; }
@@ -251,6 +251,7 @@ main { overflow-x: clip; }
 
 /* ---------- hero: En Corto al frente, su equipo esperando en el horizonte ---------- */
 .cast { width: min(100%, 50rem); gap: clamp(.5rem, 1.5vw, 1.25rem); }
+.cast > *, .crew .cm { min-width: 0; flex-shrink: 1; }
 .cast::after { content: ""; position: absolute; left: -6%; right: -6%; bottom: .2rem; height: 1px; background: linear-gradient(90deg, transparent, var(--line) 20%, var(--line) 80%, transparent); z-index: -1; }
 .crew { display: flex; align-items: flex-end; gap: clamp(.4rem, 1.2vw, 1rem); }
 .crew .cm { display: block; width: clamp(3.5rem, min(6.4vw, 10svh), 6.5rem); opacity: .55; filter: saturate(.6); transform-origin: 50% 100%; transition: opacity var(--dur-3) var(--ease), filter var(--dur-3) var(--ease), transform var(--dur-3) var(--pop); }

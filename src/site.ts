@@ -18,12 +18,6 @@ export const repoUrl = (
 /** Quién lo hizo (pie). Vacío = no se muestra. */
 export const author = env("PUBLIC_AUTHOR");
 
-/** WhatsApp de En Corto: lada + número, sin espacios ni +. Ya no es una vía para la profesional (ella trabaja en su app y en la web); la página no lo muestra como CTA. */
-const whatsapp = env("PUBLIC_WHATSAPP").replace(/\D/g, "");
-export const whatsappHref = whatsapp
-  ? `https://wa.me/${whatsapp}?text=${encodeURIComponent("Hola, quiero probar En Corto")}`
-  : "";
-
 /** App y web de En Corto (donde trabaja la profesional). Vacío = no se muestra «Entra a tu app». */
 export const panelHref = env("PUBLIC_PANEL_URL");
 
