@@ -79,7 +79,7 @@ async function typing(kind, ms = 700) {
   await wait(ms);
 }
 const said = (t) => {
-  $("#you").innerHTML = `<span>Tú</span> ${t}`;
+  $("#you").innerHTML = `<span>Tú, en tu app</span> ${t}`;
   $("#you").classList.remove("in");
   void $("#you").offsetWidth;
   $("#you").classList.add("in");
@@ -124,12 +124,12 @@ let state = "idle";
 async function run(stop = 99) {
   if (state !== "idle") return;
   state = "running";
-  said(esc(inp.value.trim() || "Cobra a mis pacientes de hoy"));
+  said(esc(inp.value.trim() || "Cobra mis citas de hoy"));
   inp.value = "";
-  inp.placeholder = "Escríbele algo más…";
+  inp.placeholder = "Pídele algo más…";
   me.set("lee");
   await typing("agenda", 900);
-  speak("agenda", "Hoy tienes <b>12 citas</b>. Solo leo tu agenda.");
+  speak("agenda", "Hoy tienes <b>12 citas</b> en tu agenda.");
   await wait(1900);
   if (stop <= 1) return;
   me.set("propone");
@@ -148,7 +148,7 @@ async function run(stop = 99) {
   me.set("manda");
   speak(
     "nube",
-    "Listo, mandé 12 cobros. Te aviso cuando el banco confirme cada uno.",
+    "Listo, mandé 12 cobros por WhatsApp a tus pacientes. Te aviso aquí cuando el banco confirme cada uno.",
   );
   setStatus(0);
   if (stop <= 2) return;
@@ -202,7 +202,7 @@ $("#say").addEventListener("submit", (e) => {
   me.set("propone");
   speak(
     "nube",
-    "Esto es una simulación. En tu app me pides cobrar, preguntas quién te debe o me dices a quién recordarle.",
+    "Esto es una simulación. En tu app y en la web tu equipo te propone y tú apruebas.",
   );
 });
 inp.addEventListener("focus", () => {

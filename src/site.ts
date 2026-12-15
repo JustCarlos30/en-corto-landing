@@ -1,9 +1,9 @@
 // Datos del sitio en un solo lugar. Las variables PUBLIC_* se leen en build.
 export const site = {
   name: "En Corto",
-  title: "En Corto · Tu app de cobro para consultorios",
+  title: "En Corto · Tu app y tu equipo de agentes para citas y cobros",
   description:
-    "En Corto es tu app de cobro: tú apruebas, tus pacientes apartan su cita pagando con CoDi por WhatsApp y te avisa «¡Ya cayó!» cuando el banco confirma.",
+    "En Corto es tu app y tu web para citas y cobros: un equipo de agentes lleva tu agenda y tú apruebas. Tus pacientes pagan con CoDi por WhatsApp y te llega «¡Ya cayó!» cuando el banco confirma.",
   locale: "es_MX",
   themeColor: "#0e0f0c",
 };
@@ -18,13 +18,13 @@ export const repoUrl = (
 /** Quién lo hizo (pie). Vacío = no se muestra. */
 export const author = env("PUBLIC_AUTHOR");
 
-/** WhatsApp de En Corto: lada + número, sin espacios ni +. Vacío = solo la simulación. */
+/** WhatsApp de En Corto: lada + número, sin espacios ni +. Ya no es una vía para la profesional (ella trabaja en su app y en la web); la página no lo muestra como CTA. */
 const whatsapp = env("PUBLIC_WHATSAPP").replace(/\D/g, "");
 export const whatsappHref = whatsapp
   ? `https://wa.me/${whatsapp}?text=${encodeURIComponent("Hola, quiero probar En Corto")}`
   : "";
 
-/** Panel de En Corto (la app del consultorio). Vacío = no se muestra «Entra a tu panel». */
+/** App y web de En Corto (donde trabaja la profesional). Vacío = no se muestra «Entra a tu app». */
 export const panelHref = env("PUBLIC_PANEL_URL");
 
 /** «Pruébalo» siempre lleva a la simulación dentro de la página. */

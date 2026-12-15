@@ -1,6 +1,6 @@
 # En Corto · landing
 
-Sitio estático (Astro) de En Corto: cobra tus consultas por WhatsApp con CoDi y te avisa «¡Ya cayó!» cuando el banco confirma.
+Sitio estático (Astro) de En Corto: la profesional trabaja en su app y en la web con un equipo de agentes, sus pacientes pagan con CoDi por WhatsApp y le llega «¡Ya cayó!» cuando el banco confirma.
 
 Parte del monorepo [en-corto](https://github.com/JustCarlos30/en-corto) (submodule `landing/`).
 

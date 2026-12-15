@@ -1,29 +1,30 @@
 ---
 import { panelHref, repoUrl } from "../../site";
 
-// Tu lado: solo lo que el panel ya tiene (apps/api/src/panel-page.ts).
+// Tu lado: lo que la profesional hace en su app y en la web.
 const yours = [
-  ["Entras con Google", "Sin contraseñas nuevas."],
-  ["Pacientes", "Los das de alta uno por uno o importas tu lista."],
-  ["Agenda", "Ves las citas que En Corto va a cobrar."],
-  ["Conexiones", "Conectas tu calendario y tus cuentas en un solo lugar."],
+  ["Entras con un código", "Te llega a tu celular y sirve una sola vez."],
+  ["Agenda", "Tus citas por día. Creas una, la mueves o la cobras desde ahí."],
+  ["Aprobaciones", "Tu equipo propone cobros, cambios y recordatorios; tú apruebas."],
+  ["Quién pagó", "«¡Ya cayó!» te llega como aviso solo cuando el banco confirma."],
+  ["Conexiones", "Conectas tu calendario y registras tu cuenta bancaria."],
   ["Memoria", "Lo que le pides recordar, como «el anticipo siempre es de $200»."],
 ];
 // Su lado: docs/guia/02-como-funciona.md y 05-arquitectura.md.
 const theirs = [
-  ["WhatsApp", "Le llega su cita y su cobro en el chat que ya usa. Conectado con Kapso."],
+  ["WhatsApp", "Le llega su cita y su cobro, el recordatorio y ayuda para activar CoDi. Puede reagendar. Conectado con Kapso."],
   ["CoDi", "Paga desde la app de su banco; el dinero va directo a tu cuenta. Con pey."],
-  ["El banco", "«¡Ya cayó!» solo con el pago confirmado. El CEP de Banxico queda de respaldo."],
+  ["El banco", "«¡Ya cayó!» te llega a tu app solo con el pago confirmado. El CEP de Banxico queda de respaldo."],
 ];
 ---
 <section class="built wrap" aria-labelledby="h-built">
   <div class="built-h">
     <h2 class="sec-h" id="h-built" data-reveal>Tú en tu app. Tu paciente, en WhatsApp.</h2>
-    <p>Tú das de alta a tus pacientes y ves tu agenda. Tu paciente no instala nada.</p>
-    <div class="ctas">{panelHref && <a class="cta sm" href={panelHref}>Entra a tu panel</a>}<a class="ghost" href={`${repoUrl}/blob/main/docs/guia/05-arquitectura.md`}>Cómo está construido</a></div>
+    <p>Tú trabajas en tu app y en la web con tu equipo de agentes. Tu paciente no instala nada.</p>
+    <div class="ctas">{panelHref && <a class="cta sm" href={panelHref}>Entra a tu app</a>}<a class="ghost" href={`${repoUrl}/blob/main/docs/guia/05-arquitectura.md`}>Cómo está construido</a></div>
   </div>
   <div class="sides">
-    <div><h3>Tu app</h3><ul class="parts">{yours.map(([name, what]) => <li><b>{name}</b><span>{what}</span></li>)}</ul></div>
+    <div><h3>Tu app y la web</h3><ul class="parts">{yours.map(([name, what]) => <li><b>{name}</b><span>{what}</span></li>)}</ul></div>
     <div><h3>Tu paciente</h3><ul class="parts">{theirs.map(([name, what]) => <li><b>{name}</b><span>{what}</span></li>)}</ul></div>
   </div>
 </section>
