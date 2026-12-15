@@ -140,6 +140,7 @@ h1 { font: 800 clamp(2.75rem, min(4.7vw, 9.5svh), 6rem)/.93 var(--display); lett
 .scr.app .out { background: #323a1a; }
 .scr.app .t, .scr.app .out .t { color: var(--ink-3); }
 .scr.app .ya { color: var(--accent); }
+.scr.app .m .who { display: block; margin-bottom: .1rem; color: var(--ink-3); font-size: .75rem; font-weight: 600; }
 .scr.app .qrs { display: flex; gap: .5rem; width: auto; margin-block: .2rem; }
 .scr.app .qrs span { padding: .45rem 1rem; border-radius: 999px; font-weight: 600; background: none; border: 1px solid #3d4229; color: var(--ink-2); }
 .scr.app .qrs span:first-child { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
@@ -174,6 +175,7 @@ h1 { font: 800 clamp(2.75rem, min(4.7vw, 9.5svh), 6rem)/.93 var(--display); lett
 .rules li { display: grid; grid-template-columns: clamp(4rem, 6vw, 5.5rem) 1fr; gap: 1.5rem; align-items: center; padding: clamp(1.25rem, 3svh, 2rem) 0; border-bottom: 1px solid var(--line); }
 .rules b { display: block; font: 800 clamp(1.5rem, 2.3vw, 2.125rem)/1.1 var(--display); letter-spacing: -.02em; }
 .rules span span, .rules div > span { color: var(--ink-2); font-size: var(--t2); display: block; margin-top: .35rem; }
+.rules .who { margin: 0 0 .3rem; color: var(--ink-3); font-size: .875rem; font-weight: 600; }
 .js .rules li { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: calc(var(--i, 0) * 120ms); }
 .js .rules.in li { opacity: 1; transform: none; }
 
