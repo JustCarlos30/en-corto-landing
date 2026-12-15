@@ -11,3 +11,5 @@ pnpm check      # lint + typecheck + build
 ```
 
 Al mergear a `main`, `release.yml` construye `dist/` y lo publica en S3/CloudFront (environment `release-site`). El bucket y la distribución viven en [en-corto-infra](https://github.com/JustCarlos30/en-corto-infra) (stack `site`).
+
+Variables de build (environment `release-site`, todas opcionales; sin valores en el repo): `SITE_URL`, `PUBLIC_PANEL_URL` (URL de la app web, p. ej. `https://<dominio-del-api>/app/`; con ella aparece «Entra a tu app»), `PUBLIC_REPO_URL`, `PUBLIC_AUTHOR` y `PUBLIC_PROOF_AMOUNT`, `PUBLIC_PROOF_FOLIO`, `PUBLIC_PROOF_DATE`, `PUBLIC_PROOF_CEP_URL` (banda de cobro real). La landing no enlaza a WhatsApp: ahí solo trabaja el paciente.

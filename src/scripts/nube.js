@@ -137,7 +137,7 @@ export const CREW = [
     kind: "agenda",
     name: "Agenda",
     palette: "crema",
-    line: "Leo tu agenda: hoy tienes 12 citas. Solo leo, no muevo nada.",
+    line: "Leo tu agenda: hoy tienes 12 citas. Si lo apruebas, creo o muevo citas.",
     face: "lee",
   },
   {
@@ -169,11 +169,10 @@ export const CREW = [
     face: "manda",
   },
 ];
-export const KIND_NAMES = Object.keys(KINDS);
 
 // la cara compartida
 const EYE = { w: 7.6, h: 16, gap: 17, ang: 18 };
-export const FACES = {
+const FACES = {
   escucha: { ang: 18, h: 1, look: [2, 0], mood: "lima" },
   lee: { ang: -8, h: 0.9, look: [-5, -3], mood: "lima" },
   propone: { ang: 0, h: 1.12, look: [0, -1], mood: "lima" },
@@ -200,10 +199,6 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => 1 - (1 - t) ** 3;
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const TR = "transition: stop-color .6s ease, fill .6s ease";
-
-// compatibilidad con la landing: lobes(seed) elige la silueta de un paciente
-export const lobes = (seed = 1) =>
-  ["circulo", "cuadro", "flor", "pildora", "corazon"][seed % 5];
 
 export function nube(
   host,
