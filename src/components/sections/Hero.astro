@@ -4,15 +4,15 @@ import { hasProof, panelHref, proof, tryHref } from "../../site";
 <section class="hero wrap" id="pruebalo" aria-labelledby="h1">
     <div class="sky" aria-hidden="true"><svg class="sky-c c1" viewBox="0 0 120 64" aria-hidden="true"><path d="M22 62h80a16 16 0 0 0 2-31.9A24 24 0 0 0 58 18a20 20 0 0 0-36 10A17 17 0 0 0 22 62Z"/></svg><svg class="sky-c c2" viewBox="0 0 120 64" aria-hidden="true"><path d="M22 62h80a16 16 0 0 0 2-31.9A24 24 0 0 0 58 18a20 20 0 0 0-36 10A17 17 0 0 0 22 62Z"/></svg></div>
     <div class="hero-copy">
-      <h1 id="h1">Cobra y aparta citas sin perseguir a nadie.</h1>
-      <p class="hero-say">Tu equipo de agentes lleva tu agenda y tú apruebas desde tu app o la web. Tus pacientes pagan con CoDi y te llega <span class="nw">«¡Ya cayó!»</span> cuando el banco confirma.</p>
+      <h1 id="h1">Cobra toda tu agenda con CoDi.</h1>
+      <p class="hero-say">Tú apruebas. El banco confirma.</p>
       <div class="ctas">
         <a class="cta" href={tryHref} id="try">Pruébalo aquí</a>{panelHref && <a class="ghost" href={panelHref}>Entra a tu app</a>}
       </div>
       {hasProof ? (
         <p class="proof-band"><b class="num">{proof.amount}</b><span><b>Ya cobramos de verdad.</b> Folio {proof.folio}{proof.date && ` · ${proof.date}`}{proof.cepUrl && " · "}{proof.cepUrl && <a href={proof.cepUrl}>ver comprobante del banco</a>}</span></p>
       ) : (
-        <p class="note">Simulación de tu app con pacientes y montos ficticios. Tus pacientes no instalan nada.</p>
+        <p class="note">Simulación con datos ficticios.</p>
       )}
     </div>
 

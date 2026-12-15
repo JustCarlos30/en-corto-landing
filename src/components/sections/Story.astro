@@ -1,5 +1,5 @@
 <section class="how wrap" aria-labelledby="h-how">
-    <header><h2 class="sec-h" id="h-how" data-reveal>De tu «sí» a su pago.</h2><p>Tu equipo propone en tu app o en la web, tú apruebas, tu paciente paga desde su banco y En Corto solo cuenta el dinero que el banco confirma.</p></header>
+    <header><h2 class="sec-h" id="h-how" data-reveal>Así se cobra tu agenda.</h2><p>Lo que ves en tu app, paso a paso.</p></header>
     <div class="stage" aria-hidden="true">
       <div class="pedestal"><div class="cl" id="stage"></div></div>
       <p class="who-stage" id="who"></p>
@@ -9,39 +9,34 @@
     </div>
     <div class="steps">
       <article class="step" data-mood="manana" data-bot="agenda" data-face="lee" data-paid="0">
-        <p class="by"><span class="n">01</span>La Agenda</p>
-        <h3>Tu equipo propone.</h3>
-        <p>En tu app, La Agenda lee tus citas del día y te propone a quién cobrar y cuánto. Si lo apruebas, crea o mueve citas; sin tu «sí», no toca ninguna.</p>
-        <p class="wa-cap">En tu app</p>
-        <div class="wa"><div class="m in">Hoy tienes 12 citas: 12 cobros CoDi de $550. ¿Los mando?<span class="t">09:00</span></div><div class="m out">Sí, mándalos<span class="t">09:00</span></div></div>
+        <h3>Pides.</h3>
+        <p>Le escribes a tu equipo como hablas. La Agenda lee tus citas del día.</p>
+        <div class="scr app"><p class="scr-bar">Chat</p>
+        <div class="wa"><div class="m out">Cobra mis citas de hoy<span class="t">09:00</span></div><div class="m in">Hoy tienes 12 citas.<span class="t">09:00</span></div></div></div>
       </article>
       <article class="step" data-mood="manana" data-bot="nube" data-face="propone" data-paid="0">
-        <p class="by"><span class="n">02</span>Del otro lado</p>
-        <h3>Tu paciente aparta su lugar.</h3>
-        <p>Le llega su cita por WhatsApp y elige pagar el anticipo o el total. El cobro CoDi le llega a la app de su banco; no instala nada.</p>
-        <p class="wa-cap">En el WhatsApp de tu paciente</p>
-        <div class="wa"><div class="m in">Tu cita es el jueves a las 17:00. Para apartarla, paga con CoDi.<span class="t">09:02</span></div><div class="qrs"><span>Anticipo $200</span><span>Total $550</span></div><div class="m out">Anticipo $200<span class="t">09:05</span></div><div class="m in">Listo. Te llegó el cobro a la app de tu banco.<span class="t">09:05</span></div></div>
+        <h3>Apruebas.</h3>
+        <p>En Corto te propone un cobro CoDi por cita. Nada sale sin tu aprobación.</p>
+        <div class="scr app"><p class="scr-bar">Por aprobar</p>
+        <div class="wa"><div class="m in">12 cobros CoDi de $550.<span class="t">09:00</span></div><div class="qrs"><span>Aprobar todo</span><span>Rechazar</span></div><div class="m in">Mandado, esperando al banco.<span class="t">09:01</span></div></div></div>
       </article>
-      <article class="step" data-mood="nublado" data-bot="recibo" data-face="desconfia" data-paid="6">
-        <p class="by"><span class="n">03</span>El Banco</p>
-        <h3>Una captura no es pago.</h3>
-        <p>Si un paciente manda la foto de su transferencia, En Corto la revisa con el banco. Mientras el dinero no llegue, el cobro sigue pendiente.</p>
-        <p class="wa-cap">En el WhatsApp de tu paciente</p>
-        <div class="wa"><div class="m out"><div class="shot"><i>Transferencia</i><strong>$550.00</strong><span>Enviada</span></div>Ya pagué<span class="t">13:40</span></div><div class="m in">Lo revisé con el banco: tu pago todavía no llega. Sigue pendiente.<span class="t">13:40</span></div></div>
+      <article class="step" data-mood="manana" data-bot="nube" data-face="manda" data-paid="3">
+        <h3>Tu paciente paga.</h3>
+        <p>Elige en WhatsApp y paga con CoDi desde la app de su banco. No instala nada.</p>
+        <div class="scr wa-side"><p class="scr-bar">WhatsApp de tu paciente</p>
+        <div class="wa"><div class="m in">Tu cita es el jueves a las 17:00. Para apartarla, paga con CoDi.<span class="t">09:02</span></div><div class="qrs"><span>Anticipo $200</span><span>Total $550</span></div><div class="m in">Listo. Te llegó el cobro a la app de tu banco.<span class="t">09:05</span></div></div></div>
       </article>
-      <article class="step" data-mood="sol" data-bot="nube" data-face="yacayo" data-paid="11">
-        <p class="by"><span class="n">04</span>En Corto</p>
+      <article class="step" data-mood="sol" data-bot="recibo" data-face="yacayo" data-paid="11">
         <h3>¡Ya cayó!</h3>
-        <p>Te llega un aviso en tu app y en la web cada vez que el banco confirma un pago. Sabes cuánto llevas sin abrir la app del banco.</p>
-        <p class="wa-cap">Aviso en tu app</p>
-        <div class="wa"><div class="m in"><span class="ya">¡Ya cayó!</span> Ana López pagó $550 y su cita quedó apartada.<span class="t">09:20</span></div><div class="m in">Van 11 de 12: $6,050 confirmados.<span class="t">18:30</span></div></div>
+        <p>Solo cuenta lo que el banco confirma. Una captura no es pago.</p>
+        <div class="scr app"><p class="scr-bar">Feed</p>
+        <div class="wa"><div class="m in"><span class="ya">¡Ya cayó!</span> Ana López pagó $550 y su cita quedó apartada.<span class="t">09:20</span></div><div class="m in">Luis mandó una captura. El banco no tiene su pago.<span class="t">13:40</span></div></div></div>
       </article>
       <article class="step" data-mood="noche" data-bot="campana" data-face="manda" data-paid="11">
-        <p class="by"><span class="n">05</span>El Recordatorio</p>
         <h3>Solo a quien falta.</h3>
-        <p>Al final del día tu equipo te dice quién no ha pagado. Si lo apruebas, le recuerda por WhatsApp solo a esa persona; a los demás no los molesta.</p>
-        <p class="wa-cap">En tu app</p>
-        <div class="wa"><div class="m in">Falta Luis. ¿Le recuerdo?<span class="t">19:00</span></div><div class="m out">Sí, recuérdale<span class="t">19:00</span></div><div class="m in">Listo, le escribí solo a Luis.<span class="t">19:00</span></div></div>
+        <p>Ves cuánto llevas y a quién le falta. Si lo apruebas, le recuerda solo a él.</p>
+        <div class="scr app"><p class="scr-bar">Finanzas</p>
+        <div class="wa"><div class="m in">Van 11 de 12: $6,050 confirmados.<span class="t">18:30</span></div><div class="m in">Falta Luis. ¿Le recuerdo?<span class="t">19:00</span></div><div class="m out">Sí, recuérdale<span class="t">19:00</span></div></div></div>
       </article>
     </div>
   </section>
