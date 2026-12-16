@@ -23,7 +23,7 @@ nube($("#bc"), { ...quiet, small: true });
 const me = nube($("#me"), {
   follow: true,
   ticket: true,
-  label: "En Corto, tu asistente de cobro",
+  label: "En Corto, tu equipo de cobro",
 });
 const inp = $("#m");
 const status = $("#status");
@@ -148,7 +148,7 @@ async function run(stop = 99) {
   me.set("manda");
   speak(
     "nube",
-    "Listo, mandé 12 cobros por WhatsApp a tus pacientes. Te aviso aquí cuando el banco confirme cada uno.",
+    "Listo, les mandé su cita por WhatsApp a tus 12 clientes. Te aviso aquí cuando el banco confirme cada pago.",
   );
   setStatus(0);
   if (stop <= 2) return;
@@ -158,7 +158,7 @@ async function run(stop = 99) {
   setStatus(1, true);
   speak(
     "nube",
-    '<span class="ya-t">¡Ya cayó!</span> Ana López pagó <b>$550</b> y su cita quedó apartada.',
+    '<span class="ya-t">¡Ya cayó!</span> Ana López pagó <b>$550</b>. Van 1 de 12 pagos de hoy.',
   );
   if (stop <= 3) return;
   await wait(2000);
@@ -171,13 +171,13 @@ async function run(stop = 99) {
   await typing("recibo");
   speak(
     "recibo",
-    "Luis mandó una captura, pero el banco no tiene su pago. <b>No cuenta.</b>",
+    "El cobro de Luis venció sin pagarse. Solo cuento lo que el banco confirma.",
   );
   guest?.set("desconfia");
   await wait(2300);
   if (stop <= 4) return;
   me.set("escucha");
-  b = speak("campana", "Van <b>11 de 12</b>. Solo falta Luis. ¿Le recuerdo?", [
+  b = speak("campana", "Van <b>11 de 12</b>. Falta Luis. ¿Le recuerdo?", [
     "Sí, recuérdale",
     "Ahorita no",
   ]);
@@ -188,7 +188,7 @@ async function run(stop = 99) {
   else {
     speak(
       "campana",
-      "Listo, le escribí solo a Luis. A los 11 que pagaron no los molesto.",
+      "Listo, le recordé solo a Luis. A los 11 que pagaron no los molesto.",
     );
     guest?.set("manda");
   }
@@ -202,7 +202,7 @@ $("#say").addEventListener("submit", (e) => {
   me.set("propone");
   speak(
     "nube",
-    "Esto es una simulación. En tu app y en la web tu equipo te propone y tú apruebas.",
+    "Esto es una simulación. En tu app y en el panel tu equipo te propone y tú apruebas.",
   );
 });
 inp.addEventListener("focus", () => {

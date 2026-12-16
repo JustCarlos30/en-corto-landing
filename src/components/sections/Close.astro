@@ -1,11 +1,12 @@
 ---
-import { panelHref, repoUrl, tryHref } from "../../site";
+import { appHref, panelHref, tryHref } from "../../site";
 ---
 <section class="close wrap" aria-labelledby="h-close">
     <div>
       <h2 id="h-close" data-reveal>Cobra en corto.</h2>
-      <p>Tú apruebas. Tu paciente paga con CoDi. El banco confirma.</p>
-      <div class="ctas">{panelHref && <a class="cta" href={panelHref}>Entra a tu app</a>}<a class={panelHref ? "ghost" : "cta"} href={tryHref} id="again">Pruébalo aquí</a><a class="ghost" href={repoUrl}>Ver el código</a></div>
+      <p>Tú apruebas. Tu cliente paga con CoDi. El banco confirma.</p>
+      <div class="ctas">{appHref && <a class="cta" href={appHref}>Descarga la app para Android</a>}<a class={appHref ? "ghost" : "cta"} href={panelHref}>Entra al panel</a><a class="ghost" href={tryHref} id="again">Pruébalo aquí</a></div>
+      <p class="note">Entras con tu cuenta de Google, en la app o en el panel.</p>
     </div>
     <figure>
   <div class="sky" aria-hidden="true"><svg class="sky-c c1" viewBox="0 0 120 64" aria-hidden="true"><path d="M22 62h80a16 16 0 0 0 2-31.9A24 24 0 0 0 58 18a20 20 0 0 0-36 10A17 17 0 0 0 22 62Z"/></svg><svg class="sky-c c2" viewBox="0 0 120 64" aria-hidden="true"><path d="M22 62h80a16 16 0 0 0 2-31.9A24 24 0 0 0 58 18a20 20 0 0 0-36 10A17 17 0 0 0 22 62Z"/></svg></div>

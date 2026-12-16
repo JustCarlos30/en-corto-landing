@@ -1,9 +1,9 @@
 // Datos del sitio en un solo lugar. Las variables PUBLIC_* se leen en build.
 export const site = {
   name: "En Corto",
-  title: "En Corto · Cobra toda tu agenda con CoDi",
+  title: "En Corto · Cobra tus citas con CoDi",
   description:
-    "Una nueva forma de cobrar con CoDi: En Corto le cobra a toda tu agenda y el pago aparta la cita. Tú apruebas en tu app, tus pacientes pagan desde su banco y te llega ¡Ya cayó! cuando el banco confirma.",
+    "Cobra cada cita con CoDi. Tu equipo de agentes arma los cobros en tu app y tú apruebas cada uno. Tus clientes reciben su cita por WhatsApp y pagan desde la app de su banco. Te avisa ¡Ya cayó! solo cuando el banco confirma.",
   locale: "es_MX",
   themeColor: "#0e0f0c",
 };
@@ -18,8 +18,14 @@ export const repoUrl = (
 /** Quién lo hizo (pie). Vacío = no se muestra. */
 export const author = env("PUBLIC_AUTHOR");
 
-/** App y web de En Corto (donde trabaja la profesional). Vacío = no se muestra «Entra a tu app». */
-export const panelHref = env("PUBLIC_PANEL_URL");
+/** Panel web de la profesional («Entra al panel»). Sin variable, el panel de producción. */
+export const panelHref =
+  env("PUBLIC_PANEL_URL") || "https://api.en-corto.com/app/";
+
+/** Descarga de la app para Android (APK). Sin variable, el APK del último release. */
+export const appHref =
+  env("PUBLIC_APP_DOWNLOAD_URL") ||
+  "https://github.com/JustCarlos30/en-corto-mobile/releases/latest/download/en-corto.apk";
 
 /** «Pruébalo» siempre lleva a la simulación dentro de la página. */
 export const tryHref = "#pruebalo";
