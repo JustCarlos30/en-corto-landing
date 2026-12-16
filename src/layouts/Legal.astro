@@ -1,0 +1,23 @@
+---
+import Footer from "../components/Footer.astro";
+import Base from "./Base.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  updated: string;
+}
+const { title, description, updated } = Astro.props;
+---
+<Base title={`${title} · En Corto`} description={description}>
+  <header class="hdr">
+    <a class="brand" href="/" aria-label="En Corto, inicio">en corto</a>
+    <nav class="nav" aria-label="Legal"><a class="ghost" href="/privacidad">Privacidad</a><a class="ghost" href="/terminos">Términos</a></nav>
+  </header>
+  <main class="legal" id="contenido">
+    <h1>{title}</h1>
+    <p class="updated">Última actualización: {updated}</p>
+    <slot />
+  </main>
+  <Footer />
+</Base>

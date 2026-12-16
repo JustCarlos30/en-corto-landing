@@ -59,3 +59,6 @@ export const proof = {
   cepUrl: env("PUBLIC_PROOF_CEP_URL"),
 };
 export const hasProof = Boolean(proof.amount && proof.folio);
+
+/** Correo de contacto de privacidad y términos (PUBLIC_CONTACT_EMAIL; el mismo de asistencia en Google Auth Platform). */
+export const contactEmail = env("PUBLIC_CONTACT_EMAIL");

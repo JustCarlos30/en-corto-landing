@@ -1,0 +1,113 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { contactEmail } from "../site";
+const mail = `mailto:${contactEmail}`;
+---
+<Legal
+  title="Condiciones del servicio"
+  description="Las reglas para usar En Corto: qué hace el servicio, qué te toca a ti y sus límites."
+  updated="15 de diciembre de 2026"
+>
+  <p>
+    Estas condiciones regulan el uso de En Corto (el sitio <a href="https://en-corto.com">en-corto.com</a>, la app
+    móvil, el panel web y el chat de WhatsApp). Al usar En Corto aceptas estas condiciones y la
+    <a href="/privacidad">política de privacidad</a>. Si no estás de acuerdo, no uses el servicio.
+  </p>
+
+  <h2>1. Qué es En Corto</h2>
+  <p>
+    En Corto es una app de cobro para profesionales independientes y consultorios en México. Envía a tus
+    pacientes recordatorios y solicitudes de pago CoDi por WhatsApp, te avisa cuando el banco confirma el pago
+    y, si conectas tu Google Calendar, consulta tu agenda y aparta las citas que apruebas. Un equipo de
+    asistentes automáticos prepara cada paso; las acciones importantes, como cobrar o agendar, requieren tu
+    aprobación.
+  </p>
+
+  <h2>2. Etapa actual del servicio</h2>
+  <p>
+    En Corto nació como proyecto del Hackatón México CoDi (diciembre de 2026) y está en etapa de prueba. Puede
+    cambiar, tener interrupciones o dejar de ofrecerse. Te avisaremos con anticipación razonable antes de
+    retirar funciones importantes.
+  </p>
+
+  <h2>3. Tu cuenta</h2>
+  <ul>
+    <li>Debes ser mayor de 18 años y usar En Corto para tu actividad profesional.</li>
+    <li>Eres responsable de lo que pase con tu cuenta y de mantener seguro el acceso a tu WhatsApp y a tu cuenta de Google.</li>
+    <li>La información que nos das (servicios, precios, datos de cobro) debe ser verdadera y estar actualizada.</li>
+  </ul>
+
+  <h2>4. Cobros y dinero</h2>
+  <ul>
+    <li>
+      Los cobros CoDi los procesa <strong>pey</strong> y el dinero va directo de la cuenta de quien paga a la
+      tuya. En Corto no recibe, guarda ni retiene ese dinero.
+    </li>
+    <li>
+      En Corto te avisa «¡Ya cayó!» cuando el banco confirma el pago. Los reembolsos, aclaraciones y disputas
+      se resuelven entre tú, tu paciente y los bancos, conforme a las reglas de CoDi y del procesador.
+    </li>
+    <li>Los montos y servicios que cobras los defines tú.</li>
+  </ul>
+
+  <h2>5. Tus pacientes y WhatsApp</h2>
+  <ul>
+    <li>
+      Solo debes registrar pacientes que te hayan dado su número y que esperen recibir mensajes tuyos sobre sus
+      citas y pagos. Eres responsable de contar con su consentimiento y de tratar sus datos conforme a la ley.
+    </li>
+    <li>No uses En Corto para enviar publicidad no solicitada, spam ni mensajes engañosos.</li>
+    <li>
+      El uso de WhatsApp también está sujeto a las políticas de WhatsApp. En Corto no es un producto oficial de
+      WhatsApp ni está afiliado a WhatsApp.
+    </li>
+  </ul>
+
+  <h2>6. Google Calendar</h2>
+  <p>
+    Conectar tu Google Calendar es opcional. En Corto solo lee tu agenda para encontrar horarios y crea los
+    eventos que apruebas. Puedes desconectarlo cuando quieras. El uso de los datos de Google se describe en la
+    <a href="/privacidad">política de privacidad</a>.
+  </p>
+
+  <h2>7. Asistentes automáticos</h2>
+  <p>
+    Los asistentes usan inteligencia artificial y pueden equivocarse. Revisa lo que te proponen antes de
+    aprobarlo: tú decides qué se cobra, a quién y cuándo se agenda.
+  </p>
+
+  <h2>8. Uso aceptable</h2>
+  <p>No puedes usar En Corto para:</p>
+  <ul>
+    <li>actividades ilegales, fraudes o lavado de dinero;</li>
+    <li>suplantar a otra persona o negocio;</li>
+    <li>intentar acceder a cuentas o datos de otros, o dañar, sobrecargar o vulnerar la plataforma.</li>
+  </ul>
+  <p>Podemos suspender cuentas que incumplan estas reglas.</p>
+
+  <h2>9. Responsabilidad</h2>
+  <p>
+    Ofrecemos En Corto «tal cual» y en la medida en que la ley lo permita. No respondemos por fallas de
+    terceros (bancos, CoDi, pey, WhatsApp, Google, proveedores de nube), por pagos que el banco no confirme ni
+    por decisiones que tomes con la información de la app. Nada de esto limita los derechos que te da la ley
+    como consumidor.
+  </p>
+
+  <h2>10. Terminar</h2>
+  <p>
+    Puedes dejar de usar En Corto en cualquier momento y pedir que borremos tus datos escribiendo a
+    {contactEmail ? <a href={mail}>{contactEmail}</a> : "el contacto del pie de esta página"}.
+  </p>
+
+  <h2>11. Cambios</h2>
+  <p>
+    Podemos actualizar estas condiciones. Publicaremos la nueva versión aquí con su fecha y, si el cambio es
+    importante, te avisaremos en la app o por WhatsApp.
+  </p>
+
+  <h2>12. Ley aplicable</h2>
+  <p>Estas condiciones se rigen por las leyes de los Estados Unidos Mexicanos.</p>
+
+  <h2>13. Contacto</h2>
+  <p>Dudas: {contactEmail ? <a href={mail}>{contactEmail}</a> : "el contacto del pie de esta página"}.</p>
+</Legal>

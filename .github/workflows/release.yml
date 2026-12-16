@@ -37,6 +37,7 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}
           PUBLIC_PANEL_URL: ${{ vars.PUBLIC_PANEL_URL }}
           PUBLIC_APP_DOWNLOAD_URL: ${{ vars.PUBLIC_APP_DOWNLOAD_URL }}
+          PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL }}
           PUBLIC_AUTHOR: ${{ vars.PUBLIC_AUTHOR }}
           PUBLIC_REPO_URL: ${{ vars.PUBLIC_REPO_URL }}
           PUBLIC_PROOF_AMOUNT: ${{ vars.PUBLIC_PROOF_AMOUNT }}

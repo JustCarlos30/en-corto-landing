@@ -15,8 +15,19 @@ dist=dist
 target="s3://$SITE_BUCKET"
 aws s3 sync "$dist/_astro" "$target/_astro" --only-show-errors \
   --cache-control "public,max-age=31536000,immutable"
-aws s3 sync "$dist" "$target" --only-show-errors --delete --exclude "_astro/*" \
+# CloudFront sirve el bucket sin reescritura: /privacidad no llega a privacidad/index.html.
+# Cada página en carpeta se sube también sin extensión (objeto «privacidad», text/html)
+# y se excluye del --delete para que no se borre entre una pasada y otra.
+pages=()
+while IFS= read -r f; do pages+=("${f%/index.html}"); done < <(cd "$dist" && find . -mindepth 2 -name index.html -not -path "./_astro/*" | sed 's|^\./||' | sort)
+excludes=(--exclude "_astro/*")
+for p in "${pages[@]}"; do excludes+=(--exclude "$p"); done
+aws s3 sync "$dist" "$target" --only-show-errors --delete "${excludes[@]}" \
   --cache-control "public,max-age=300"
+for p in "${pages[@]}"; do
+  aws s3 cp "$dist/$p/index.html" "$target/$p" --only-show-errors \
+    --content-type "text/html; charset=utf-8" --cache-control "public,max-age=300"
+done
 aws s3 sync "$dist/_astro" "$target/_astro" --only-show-errors --delete \
   --cache-control "public,max-age=31536000,immutable"
 aws cloudfront create-invalidation --distribution-id "$SITE_DISTRIBUTION_ID" \
