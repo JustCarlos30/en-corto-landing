@@ -4,25 +4,25 @@ import { panelHref, repoUrl } from "../../site";
 // Tu lado: lo que la profesional hace en su app y en la web.
 const yours = [
   ["Chat", "Le pides a tu equipo y apruebas ahí mismo."],
-  ["Feed", "Cada pago que cae y lo que piden tus pacientes."],
+  ["Feed", "Cada pago que cae y lo que hacen tus clientes."],
   ["Finanzas", "Cuánto llevas confirmado por el banco."],
-  ["Conectores", "Tu cuenta para recibir CoDi y tu Google Calendar."],
+  ["Conectores", "Tu CLABE para recibir CoDi y tu Google Calendar."],
 ];
 // Su lado: docs/producto/02-recorrido.md y docs/arquitectura/cobro.md del repo padre.
 const theirs = [
-  ["WhatsApp", "Recibe su cita, paga con CoDi y puede reagendar."],
-  ["CoDi", "Paga desde la app de su banco; el dinero va directo a tu cuenta."],
+  ["WhatsApp", "Recibe su cita, la confirma o pide cambiarla."],
+  ["CoDi", "Paga desde la app de su banco: notificación, QR u otro celular."],
   ["El banco", "Solo su confirmación cuenta como pago."],
 ];
 ---
 <section class="built wrap" aria-labelledby="h-built">
   <div class="built-h">
-    <h2 class="sec-h" id="h-built" data-reveal>Tú, en tu app. Tu paciente, con CoDi.</h2>
-    <p>Tu paciente no instala nada.</p>
-    <div class="ctas">{panelHref && <a class="cta sm" href={panelHref}>Entra a tu app</a>}<a class="ghost" href={`${repoUrl}/blob/main/docs/arquitectura/cobro.md`}>Cómo está construido</a></div>
+    <h2 class="sec-h" id="h-built" data-reveal>Tú, en tu app. Tu cliente, con CoDi.</h2>
+    <p>Para consultorios, estudios, clases y servicios a domicilio. Tu cliente no instala nada.</p>
+    <div class="ctas"><a class="cta sm" href={panelHref}>Entra al panel</a><a class="ghost" href={`${repoUrl}/blob/main/docs/arquitectura/cobro.md`}>Cómo está construido</a></div>
   </div>
   <div class="sides">
-    <div><h3>Tu app y la web</h3><ul class="parts">{yours.map(([name, what]) => <li><b>{name}</b><span>{what}</span></li>)}</ul></div>
-    <div><h3>Tu paciente</h3><ul class="parts">{theirs.map(([name, what]) => <li><b>{name}</b><span>{what}</span></li>)}</ul></div>
+    <div><h3>Tu app Android y el panel web</h3><ul class="parts">{yours.map(([name, what]) => <li><b>{name}</b><span>{what}</span></li>)}</ul></div>
+    <div><h3>Tu cliente</h3><ul class="parts">{theirs.map(([name, what]) => <li><b>{name}</b><span>{what}</span></li>)}</ul></div>
   </div>
 </section>

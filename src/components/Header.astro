@@ -1,7 +1,7 @@
 ---
-import { repoUrl, tryHref } from "../site";
+import { appHref, panelHref, tryHref } from "../site";
 ---
 <header class="hdr" id="hdr">
   <a class="brand" href={tryHref} aria-label="En Corto, inicio"><span class="bc" id="bc" aria-hidden="true"></span>en corto</a>
-  <nav class="nav" aria-label="Principal"><a class="ghost" href={repoUrl}>Ver el código</a><a class="cta sm" href={tryHref}>Pruébalo aquí</a></nav>
+  <nav class="nav" aria-label="Principal"><a class="ghost" href={panelHref}>Entra al panel</a>{appHref ? <a class="cta sm" href={appHref} aria-label="Descarga la app para Android">Descarga la app</a> : <a class="cta sm" href={tryHref}>Pruébalo aquí</a>}</nav>
 </header>

@@ -4,16 +4,17 @@ El sitio público de En Corto: la página que explica el producto y deja probarl
 
 ## Qué es En Corto
 
-Una nueva forma de cobrar con CoDi: En Corto le cobra a toda la agenda de una profesional independiente (terapeutas, dentistas, nutriólogas…), cita por cita, y el pago aparta la cita. Ella pide y aprueba desde la app o la web; un equipo de agentes arma cada cobro y nada que toque a un paciente o a un cobro se ejecuta sin su «sí». Sus pacientes no instalan nada: reciben su cita por WhatsApp y pagan con CoDi desde la app de su banco; el dinero va directo a la cuenta de ella. Solo cuando el banco confirma el pago, a ella le llega «¡Ya cayó!».
+Una nueva forma de cobrar con CoDi: En Corto le cobra a toda la agenda de una profesional independiente que agenda y cobra por cita (consultorios, estudios, clases, servicios a domicilio…), cita por cita, y el pago aparta la cita. Ella pide y aprueba desde la app o la web; un equipo de agentes arma cada cobro y nada que toque a un cliente o a un cobro se ejecuta sin su «sí». Sus clientes no instalan nada: reciben su cita por WhatsApp y pagan con CoDi desde la app de su banco; el dinero va directo a la cuenta de ella. Solo cuando el banco confirma el pago, a ella le llega «¡Ya cayó!».
 
 ## Qué hace este repo
 
 Es la puerta de entrada. Quien llega, en una sola página:
 
-- **Prueba una simulación** de la app con pacientes y montos ficticios («Pruébalo aquí»): la profesional le escribe a su equipo, aprueba, el paciente paga y llega «¡Ya cayó!».
+- **Prueba una simulación** de la app con clientes y montos ficticios («Pruébalo aquí»): la profesional le escribe a su equipo, aprueba, el cliente paga y llega «¡Ya cayó!».
 - **Entiende la historia** de tu «sí» a su pago, contada por el equipo (En Corto, La Agenda, El Recordatorio, Memoria, Quién es quién y El Banco).
 - **Lee lo que el equipo nunca hace**: adivinar a quién cobrar, cobrar sin su «sí», contar una captura como pago, escribirle a quien no dio permiso.
-- **Ve cómo está hecho**: ella en su app y la web, su paciente en WhatsApp; con un botón «Entra a tu app» si se configura la URL de la web.
+- **Ve cómo está hecho**: ella en su app Android y el panel web, su cliente en WhatsApp.
+- **Entra o descarga**: «Entra al panel» siempre (por omisión, el panel de producción) y «Descarga la app para Android» (el APK del último release, o `PUBLIC_APP_DOWNLOAD_URL`).
 
 No tiene servidor ni datos: es HTML, CSS y JavaScript estáticos. No enlaza a WhatsApp, porque ahí solo trabaja el paciente. Si hay un cobro real que mostrar, aparece una banda de prueba con monto y folio; si no, la página dice claramente que es una simulación.
 
@@ -23,7 +24,7 @@ flowchart LR
   subgraph este["este repo"]
     sitio["en-corto-landing<br/>sitio estático (Astro)"]
   end
-  sitio -->|"Entra a tu app"| web["en-corto-dashboard<br/>web de la profesional"]
+  sitio -->|"Entra al panel"| web["en-corto-dashboard<br/>web de la profesional"]
   sitio -->|"Ver el código"| gh["GitHub"]
   infra["en-corto-infra<br/>bucket y CloudFront (stack site)"] -.->|"sirve el sitio"| sitio
 ```
@@ -66,7 +67,8 @@ Variables de build, todas opcionales y sin valores en el repo (se definen en el 
 | Variable | Qué hace |
 | --- | --- |
 | `SITE_URL` | URL pública: activa `canonical`, `og:url` absolutos y el sitemap. |
-| `PUBLIC_PANEL_URL` | URL de la web de la profesional; con ella aparece «Entra a tu app». |
+| `PUBLIC_PANEL_URL` | URL del panel web de la profesional («Entra al panel»). Vacía = `https://api.en-corto.com/app/`. |
+| `PUBLIC_APP_DOWNLOAD_URL` | URL de descarga del APK de Android; con ella aparece «Descarga la app para Android». Vacía = el APK del último release de en-corto-mobile. |
 | `PUBLIC_REPO_URL` | Repositorio que enlazan «Ver el código» y el pie. |
 | `PUBLIC_AUTHOR` | Quién lo hizo (pie); vacío = no se muestra. |
 | `PUBLIC_PROOF_AMOUNT`, `PUBLIC_PROOF_FOLIO`, `PUBLIC_PROOF_DATE`, `PUBLIC_PROOF_CEP_URL` | Banda de cobro real. Solo se muestra con monto **y** folio reales; nunca se inventa. |
