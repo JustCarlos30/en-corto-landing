@@ -18,9 +18,27 @@ export const repoUrl = (
 /** Quién lo hizo (pie). Vacío = no se muestra. */
 export const author = env("PUBLIC_AUTHOR");
 
+/**
+ * Lleva `entrar=1` para que el panel sepa que viene de la landing y abra el
+ * login (sin él, un visitante nuevo del panel se manda a la landing). Respeta
+ * la query y el hash que ya tenga la URL.
+ */
+function withEntrar(href: string): string {
+  try {
+    const url = new URL(href);
+    url.searchParams.set("entrar", "1");
+    return url.toString();
+  } catch {
+    const [path, hash] = href.split("#", 2);
+    const sep = path.includes("?") ? "&" : "?";
+    return `${path}${sep}entrar=1${hash === undefined ? "" : `#${hash}`}`;
+  }
+}
+
 /** Panel web de la profesional («Entra al panel»). Sin variable, el panel de producción. */
-export const panelHref =
-  env("PUBLIC_PANEL_URL") || "https://api.en-corto.com/app/";
+export const panelHref = withEntrar(
+  env("PUBLIC_PANEL_URL") || "https://api.en-corto.com/app/",
+);
 
 /** Descarga de la app para Android (APK). Sin variable, el APK del último release. */
 export const appHref =
