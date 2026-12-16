@@ -69,6 +69,7 @@ Variables de build, todas opcionales y sin valores en el repo (se definen en el 
 | `SITE_URL` | URL pública: activa `canonical`, `og:url` absolutos y el sitemap. |
 | `PUBLIC_PANEL_URL` | URL del panel web de la profesional («Entra al panel»). Vacía = `https://api.en-corto.com/app/`. |
 | `PUBLIC_APP_DOWNLOAD_URL` | URL de descarga del APK de Android; con ella aparece «Descarga la app para Android». Vacía = el APK del último release de en-corto-mobile. |
+| `PUBLIC_CONTACT_EMAIL` | Correo de contacto que muestran /privacidad y /terminos (el de asistencia en Google Auth Platform). Vacía = sin correo. |
 | `PUBLIC_REPO_URL` | Repositorio que enlazan «Ver el código» y el pie. |
 | `PUBLIC_AUTHOR` | Quién lo hizo (pie); vacío = no se muestra. |
 | `PUBLIC_PROOF_AMOUNT`, `PUBLIC_PROOF_FOLIO`, `PUBLIC_PROOF_DATE`, `PUBLIC_PROOF_CEP_URL` | Banda de cobro real. Solo se muestra con monto **y** folio reales; nunca se inventa. |
